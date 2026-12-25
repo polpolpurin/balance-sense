@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@500;600;700&display=swap">
 <style>
 @font-face{font-family:Pretendard;src:url(pretendard.woff2) format("woff2");font-weight:500 700;font-display:swap}
-:root{color-scheme:light;--lime:#D2F500;--mg:#F0149A;--ink:#111;--bar:64px;--pad:20px}
+:root{color-scheme:light;--lime:#D2F500;--mg:#F0149A;--ink:#111;--bar:64px;--foot:60px;--pad:20px}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:#fff;color:var(--ink);font:500 16px/1.55 "Work Sans",Pretendard,sans-serif;letter-spacing:-.01em;word-break:keep-all;overflow:hidden}
@@ -23,11 +23,23 @@ a{color:inherit}h1,h2,h3,p{margin:0}
 .bar a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 .home{transition:opacity .25s}.home.off{opacity:0;pointer-events:none}
 .bar nav{display:flex;gap:24px}.bar nav a{color:#8a8a8a}.bar nav a:hover,.bar nav a.on{color:var(--ink)}
-#strip{position:absolute;inset:var(--bar) 0 0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--ink) transparent}
+#strip{position:absolute;inset:var(--bar) 0 var(--foot);overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+#strip::-webkit-scrollbar{display:none}
+.move{position:fixed;inset:auto 0 0;height:var(--foot);padding:0 var(--pad);display:flex;align-items:center;justify-content:flex-end;gap:8px;background:#fff;z-index:4}
+.move[hidden]{display:none}
+.move span{position:relative;width:min(240px,30vw);height:2px;background:#d5d5d5;margin-right:12px}
+.move span::before{content:"";position:absolute;inset:0;background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.move button{width:44px;height:44px;border:0;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;transition:background .2s,color .2s}
+.move button:hover{background:var(--lime);color:var(--ink)}
+.move button:disabled{background:#e4e4e4;color:#9a9a9a;cursor:default}
+.move svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4}
+@keyframes hint{0%,55%,100%{transform:none}70%{transform:translateX(5px)}85%{transform:translateX(-1px)}}
+.move.hint #next svg{animation:hint 1.8s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.move.hint #next svg{animation:none}}
 #track{position:relative;display:flex;height:100%;width:max-content;background:url(topo.svg) 0 0/auto 1080px repeat-x}
 #wave{position:absolute;left:0;top:0;z-index:1;pointer-events:none;overflow:visible}
 
-.hero{--h:min(100dvh - 108px,(100vw - 330px)*.81);position:relative;display:flex;padding:8px 48px 0 var(--pad);flex:none}
+.hero{--h:min(100dvh - 156px,(100vw - 330px)*.81);position:relative;display:flex;padding:8px 48px 0 var(--pad);flex:none}
 .art{position:relative;height:calc(var(--h));aspect-ratio:1206/976;flex:none}
 .art svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .art .top{z-index:2}
@@ -61,7 +73,7 @@ mark{background:var(--lime);color:inherit;padding:0 .1em}
 .go:hover{background:var(--mg)}
 .note{font-size:15px;margin-top:14px}
 .join button{all:unset;cursor:zoom-in;align-self:start}.join button:focus-visible{outline:3px solid var(--mg)}
-.join button img{display:block;height:min(100dvh - 130px,560px);border:1px solid var(--ink)}
+.join button img{display:block;height:min(100dvh - 186px,560px);border:1px solid var(--ink)}
 #intro{position:absolute;inset:var(--bar) 0 0;overflow-y:auto;background:#fff;outline:0}
 #intro[hidden],#strip[hidden]{display:none}
 .lead{background:var(--lime);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;padding:36px var(--pad) 40px;align-items:start}
@@ -86,7 +98,8 @@ dialog div{display:flex;justify-content:space-between;align-items:center;gap:16p
 dialog button{font:inherit;font-weight:700;color:#111;background:var(--lime);border:0;min-height:44px;padding:0 18px;cursor:pointer}
 
 @media(max-width:780px){
- :root{--bar:56px;--pad:16px}
+ .move{display:none}
+ :root{--bar:56px;--foot:0px;--pad:16px}
  body{overflow:auto;height:auto}html{height:auto;scroll-padding-top:56px}
  .bar{font-size:22px}.bar nav{gap:16px}
  #strip{position:static;padding-top:var(--bar);overflow:clip}
@@ -150,6 +163,9 @@ dialog button{font:inherit;font-weight:700;color:#111;background:var(--lime);bor
   <section><h3>문의와 신청</h3><p><a class="go" href="https://www.instagram.com/kohihitotsu/" target="_blank" rel="noopener">@kohihitotsu</a></p></section>
  </div>
 </article>
+<div class="move hint" id="move"><span aria-hidden="true"></span>
+ <button type="button" id="prev" aria-label="왼쪽으로 넘기기" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg></button>
+ <button type="button" id="next" aria-label="오른쪽으로 넘기기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button></div>
 <dialog id="dlg"><img alt=""><div><span></span><button type="button">닫기</button></div></dialog>
 <script>
 {
@@ -247,8 +263,12 @@ const step=t=>{const dt=Math.min(.032,(t-t0)/1000||.016);t0=t;let live=false;
     p.e.style.transform=p.a?`rotate(${p.a.toFixed(4)}rad)`:''}
   run=live?requestAnimationFrame(step):0};
 const kick=()=>{if(!run&&!still.matches){t0=performance.now();run=requestAnimationFrame(step)}};
+const move=$('#move'),turn=d=>strip.scrollBy({left:d*strip.clientWidth*.8,behavior:still.matches?'auto':'smooth'});
+$('#prev').onclick=()=>turn(-1);$('#next').onclick=()=>turn(1);
 const moved=()=>{if(strip.hidden)return;const x=pos(),d=x-last;last=x;
   if(!still.matches){for(const p of pens)p.v=Math.max(-1.6,Math.min(1.6,p.v+d*.006));kick()}
+  const far=strip.scrollWidth-strip.clientWidth;move.style.setProperty('--p',far>0?Math.min(1,x/far):0);
+  $('#prev').disabled=x<4;$('#next').disabled=x>far-4;if(x>40)move.classList.remove('hint');
   const mid=x+(narrow.matches?innerHeight:strip.clientWidth)*.5,at=e=>narrow.matches?e.getBoundingClientRect().top+scrollY:e.offsetLeft;
   const end=narrow.matches?x+innerHeight>=document.documentElement.scrollHeight-4:x+strip.clientWidth>=strip.scrollWidth-4;
   const cur=end||mid>=at(join)?'join':mid>=at($('#words'))?'words':'about';
@@ -264,6 +284,7 @@ addEventListener('keydown',e=>{if(narrow.matches||strip.hidden||dlg.open||e.altK
 /* 소개 페이지와 본 화면 전환. 주소 끝의 #project, #words, #join 으로 바로 열 수 있습니다 */
 const intro=$('#intro');
 const open=(id,smooth,no)=>{const page=id==='project';
+  move.hidden=page;
   if(page){strip.hidden=true;intro.hidden=false;intro.scrollTop=0;scrollTo(0,0);intro.focus({preventScroll:true});
     $$('.bar nav a').forEach(a=>{const on=a.hash==='#project';a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
     $('.home').classList.remove('off');if(!still.matches){ang=9;va=0;swing()}return}
