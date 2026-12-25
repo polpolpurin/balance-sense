@@ -52,6 +52,12 @@ a{color:inherit}h1,h2,h3,p{margin:0}
 .io dt+dd+dt::before{background:var(--lime);box-shadow:inset 0 0 0 1px var(--ink)}
 .side p+p{margin-top:12px}
 
+.crew h2{font-size:22px;line-height:1.2;letter-spacing:-.03em;margin-bottom:10px}
+.crew ul{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--rows,12),28px);grid-auto-columns:max-content;column-gap:28px}
+.crew li{font-weight:700;font-size:18px;line-height:28px;letter-spacing:-.03em;white-space:nowrap}
+.crew button{all:unset;cursor:pointer;padding:0 4px;margin-left:-4px}
+.crew button:hover,.crew button:focus-visible{background:var(--lime)}.crew button:focus-visible{outline:2px solid var(--ink)}
+.side.list{width:auto;min-width:262px}
 .art-col{position:relative;flex:none;height:100%;padding:0 20px 24px;border-left:1px dashed var(--ink);display:flex;flex-direction:column}
 .art-col h2{font-size:clamp(48px,8.4vh,76px);line-height:1;letter-spacing:-.045em;font-weight:700;padding-top:14px;white-space:nowrap}
 .hang{position:absolute;left:20px;right:20px;top:var(--wy);display:flex;gap:16px}
@@ -107,6 +113,7 @@ dialog button{font:inherit;font-weight:700;color:#111;background:var(--lime);bor
  .hero{display:block;padding:8px var(--pad) 32px}
  .art{width:100%;height:auto}
  .side{width:auto;height:auto;margin:24px 0 0;display:block}.io{margin:0 0 16px;width:auto}
+ .side.list{min-width:0}.crew ul{display:block;columns:2;column-gap:16px}.crew li{line-height:36px;break-inside:avoid;white-space:normal}
  .art-col{width:auto!important;height:auto;border-left:0;border-top:1px dashed var(--ink);padding:14px var(--pad) 24px;min-height:210px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px}
  .art-col h2{font-size:44px;padding:0}.art-col p{grid-column:1;width:auto;margin:0;align-self:end}
  .hang{position:relative;inset:auto;margin-top:-14px;grid-column:2;grid-row:1/3;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:240px}
@@ -132,7 +139,8 @@ dialog button{font:inherit;font-weight:700;color:#111;background:var(--lime);bor
  </div>
  <div class="side">
   <dl class="io"><dt>INPUT:</dt><dd>헌법 조문에서 무작위로 받은 낱말 두 개</dd><dt>OUTPUT:</dt><dd>두 낱말을 엮어 만든 A2 포스터 한 장</dd></dl>
-  <div><p>귀 속 세 반고리관은 서로 다른 방향의 회전을 느끼고, 셋이 함께 몸의 균형을 잡습니다.</p><p>〈균형감각〉은 균형이라는 말을 각자의 눈으로 돌아보고 포스터로 기록하는 비공식 디자인 프로젝트입니다. 특정 인물이나 정당을 겨냥하지 않습니다.</p></div>
+  <div id="about-text"><p>귀 속 세 반고리관은 서로 다른 방향의 회전을 느끼고, 셋이 함께 몸의 균형을 잡습니다.</p><p>〈균형감각〉은 균형이라는 말을 각자의 눈으로 돌아보고 포스터로 기록하는 비공식 디자인 프로젝트입니다. 특정 인물이나 정당을 겨냥하지 않습니다.</p></div>
+  <div class="crew" id="crew" hidden><h2>참여 작가 <span></span></h2><ul></ul></div>
  </div>
 </section>
 <!-- 조문은 아래 스크립트의 ARTICLES 에서 그려집니다 -->
@@ -172,6 +180,8 @@ dialog button{font:inherit;font-weight:700;color:#111;background:var(--lime);bor
 /* 포스터가 들어오면 여기에 한 줄씩 추가합니다. 두 낱말이 있는 조문에 저절로 걸립니다.
    {img:'posters/이름.jpg', name:'만든 사람', words:['조화','생활'], text:'작품 설명'} */
 const POSTERS=[];
+/* 참여 작가. 포스터가 오기 전에도 여기에 이름을 적으면 첫 화면에 가나다순으로 나옵니다. ['이름','이름'] */
+const PEOPLE=[];
 
 /* 대한민국헌법 원문 */
 const ARTICLES=[
@@ -210,14 +220,21 @@ ARTICLES.forEach(([no,words,text],n)=>{
   POSTERS.filter(p=>p.words.some(w=>words.includes(w))).forEach(p=>{
     const e=make('div','pen');e.dataset.r=DROP[k++%DROP.length]*.5;
     const b=make('button');b.type='button';const im=make('img');im.src=p.img;im.loading='lazy';im.alt=`${p.name}, ${p.words.join(' ')}`;
-    b.append(im);b.onclick=()=>show(p.img,[p.name,p.words.join(', '),p.text].filter(Boolean).join(' / '));
+    b.append(im);b.onclick=()=>open1(p);
     e.append(make('i'),b);hang.append(e)});
   const q=make('p');
   text.split(new RegExp(`(${words.join('|')})`)).forEach(s=>q.append(words.includes(s)?make('mark','',s):s));
   if(hang.children.length>words.length)col.classList.add('busy');col.append(hang,q);track.insertBefore(col,join);
 });
 if(POSTERS.length){$('a[href="#words"]').textContent='포스터';
-  const names=[...new Set(POSTERS.map(p=>p.name))];$('#people p').textContent=names.join(', ');$('#people').hidden=false}
+}
+const names=[...new Set([...PEOPLE,...POSTERS.map(p=>p.name)])].sort((a,b)=>a.localeCompare(b,'ko',{numeric:true}));
+const open1=p=>show(p.img,[p.name,p.words.join(', '),p.text].filter(Boolean).join(' / '));
+if(names.length){
+  $('#people p').textContent=names.join(', ');$('#people').hidden=false;
+  $('#about-text').hidden=true;$('#crew').hidden=false;$('.side').classList.add('list');$('#crew span').textContent=names.length;
+  names.forEach(n=>{const li=make('li'),p=POSTERS.find(p=>p.name===n);
+    if(p){const b=make('button','',n);b.type='button';b.onclick=()=>open1(p);li.append(b)}else li.textContent=n;$('#crew ul').append(li)})}
 ARTICLES.forEach(([no,words])=>words.forEach(w=>{const a=make('a','',w);a.href='#words';a.setAttribute('aria-label',`${w}, 제${no}조`);a.dataset.no=no;$('#chips').append(a)}));
 
 /* 날짜가 지나면 참여 안내가 바뀝니다 (한국 시간) */
@@ -229,6 +246,8 @@ let pens=[];
 const layout=()=>{
   if(strip.hidden)return;
   const s=art.clientHeight/976,H=strip.clientHeight,base=art.offsetTop+(321-24)*s,free=H-base;
+  /* 이름은 파형 아래에서 시작해 그림 밑선에 맞춥니다 */
+  if(names.length)$('#crew').style.setProperty('--rows',Math.min(names.length,Math.max(4,Math.floor((art.clientHeight-(297+74+40)*s-38)/28))));
   const d=narrow.matches?104:Math.max(96,Math.min(168,free*.31));
   $$('.art-col').forEach(c=>{c.style.setProperty('--d',d+'px');c.style.width=Math.max(300,40+c.querySelectorAll('.pen').length*(d+16)-16)+'px'});
   const W=narrow.matches?document.documentElement.clientWidth:join.offsetLeft+join.offsetWidth,A=(narrow.matches?64:74)*s,L=narrow.matches?W*.45:W/3.1,per=327*s*1.15,cs=$$('.art-col'),flat=narrow.matches?W:cs[cs.length-1].offsetLeft;
