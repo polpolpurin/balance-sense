@@ -67,7 +67,7 @@ a{color:inherit}h1,h2,h3,p{margin:0}
 .pen button{all:unset;cursor:zoom-in;width:calc(var(--d)*.92);display:block}.pen button:focus-visible{outline:3px solid var(--mg)}
 .pen img{display:block;width:100%;aspect-ratio:420/594;object-fit:cover;border:1px solid var(--ink)}
 .art-col p{position:relative;margin-top:auto;width:258px;line-height:1.5}
-mark{background:var(--lime);color:inherit;padding:0 .1em}
+mark{background:var(--lime);color:inherit;padding:0 .1em}.lead mark{white-space:nowrap;background:linear-gradient(transparent 12%,var(--lime) 12% 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
 
 .join{position:relative;z-index:2;flex:none;height:100%;width:min(860px,100vw);background:var(--lime);padding:28px 32px 28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;overflow-y:auto}
 .join h2{font-size:clamp(36px,4.2vw,52px);line-height:1.08;letter-spacing:-.04em;font-weight:700}
@@ -104,21 +104,21 @@ mark{background:var(--lime);color:inherit;padding:0 .1em}
 .turn a,.turn button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;padding:0 14px;background:#efefef;white-space:nowrap}
 .turn button{margin-left:auto;background:var(--ink);color:#fff}.turn a:hover,.turn button:hover{background:var(--lime);color:var(--ink)}
 .turn :focus-visible{outline:3px solid var(--mg)}
-.lead{background:var(--lime);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;padding:36px var(--pad) 40px;align-items:start}
+.lead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;padding:36px var(--pad) 40px;align-items:start}
 .lead h2{font-size:clamp(30px,3.7vw,58px);line-height:1.2;letter-spacing:-.045em;font-weight:700;text-wrap:pretty}
 .lead p{font-size:20px;line-height:1.6;margin-top:24px;max-width:33em}
 figure{margin:0}figcaption{font-size:14px;margin-top:10px}
 .tilt{position:relative;aspect-ratio:525/479;overflow:hidden;border:1px solid var(--ink);touch-action:pan-y;cursor:ew-resize;user-select:none}
 .tilt img{position:absolute;inset:0;width:100%;height:100%;transform:scale(1.32);pointer-events:none}
 .tilt b{position:absolute;left:0;top:0;background:var(--ink);color:#fff;padding:4px 12px;font-variant-numeric:tabular-nums;font-size:18px}
-.rows{padding:8px var(--pad) 72px}
+.rows{padding:0 var(--pad) 72px}
 .rows section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:24px;padding:24px 0;border-top:1px dashed var(--ink)}
-.rows section:first-child{border:0}.rows section[hidden]{display:none}
+.rows section[hidden]{display:none}
 .rows h3{font-size:28px;line-height:1.2;letter-spacing:-.035em}
 .rows p,.rows dl{font-size:19px;line-height:1.65;max-width:36em;margin:0}
 .rows dl{display:grid;grid-template-columns:120px minmax(0,1fr);row-gap:4px}.rows dt{font-weight:700;font-variant-numeric:tabular-nums}.rows dd{margin:0}
 .rows .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;max-width:none}
-.chips a{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:var(--lime);text-decoration:none;font-weight:700;font-size:24px;letter-spacing:-.04em}.chips a:hover{background:var(--ink);color:var(--lime)}
+.chips a{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;border:1px solid var(--ink);text-decoration:none;font-weight:700;font-size:24px;letter-spacing:-.04em}.chips a:hover{background:var(--ink);color:#fff}
 dialog{border:0;padding:0;background:none;max-width:none;max-height:none;margin:auto}
 dialog::backdrop{background:rgba(17,17,17,.9)}
 dialog img{display:block;max-width:94vw;max-height:calc(100dvh - 110px)}
@@ -184,7 +184,7 @@ dialog button{font:inherit;font-weight:700;color:#111;background:var(--lime);bor
 </div></main>
 <article id="intro" hidden tabindex="-1">
  <div class="lead"><div>
-  <h2>헌법 조문에서 무작위로 받은 낱말 두 개를 엮어 A2 포스터 한 장을 만드는 비공식 프로젝트입니다.</h2>
+  <h2>헌법 조문에서 무작위로 받은 <mark>낱말 두 개</mark>를 엮어 <mark>A2 포스터 한 장</mark>을 만드는 비공식 프로젝트입니다.</h2>
   <p>일상의실천 〈시대정신〉과 동성로 그래픽 〈야간비행〉에서 영감을 받았습니다. 시국선언으로 다양한 생각을 주고받는 지금, 디자이너로서 시각 언어로 이야기를 풀어가 보려고 합니다.</p>
   <p>예를 들어 “조화”와 “균형”을 받으면, 두 낱말 사이에서 떠오른 생각을 포스터로 풀어냅니다. 같은 헌법에서 나온 낱말이 저마다 어떤 장면이 되는지 함께 이야기를 나누고 싶습니다.</p></div>
   <figure><div class="tilt" id="tilt"><img src="canal.jpg" alt="귀 속 세 반고리관"><b id="deg">0.0°</b></div><figcaption>세 반고리관, 균형을 느끼는 기관. 그림을 좌우로 밀면 기울었다가 다시 수평을 찾습니다.</figcaption></figure>
