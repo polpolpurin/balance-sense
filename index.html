@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>균형감각 Balance Sense</title>
+<meta name="description" content="헌법 조문에서 무작위로 받은 낱말 두 개로 만드는 A2 포스터. 비공식 포스터 프로젝트 〈균형감각〉.">
+<meta property="og:title" content="균형감각 Balance Sense">
+<meta property="og:description" content="헌법 조문에서 무작위로 받은 낱말 두 개로 만드는 A2 포스터. 비공식 포스터 프로젝트 〈균형감각〉.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://polpolpurin.github.io/balance-sense/og.jpg">
+<meta property="og:url" content="https://polpolpurin.github.io/balance-sense/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@500;600;700&display=swap">
+<style>
+@font-face{font-family:Pretendard;src:url(pretendard.woff2) format("woff2");font-weight:500 700;font-display:swap}
+:root{color-scheme:light;--lime:#D2F500;--mg:#F0149A;--ink:#111;--bar:64px;--pad:20px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:500 16px/1.55 "Work Sans",Pretendard,sans-serif;letter-spacing:-.01em;word-break:keep-all;overflow:hidden}
+a{color:inherit}h1,h2,h3,p{margin:0}
+:focus-visible{outline:3px solid var(--mg);outline-offset:3px}
+.bar{position:fixed;inset:0 0 auto;height:var(--bar);padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;z-index:5;background:#fff;font-weight:700;font-size:28px;letter-spacing:-.03em}
+.bar a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.home{transition:opacity .25s}.home.off{opacity:0;pointer-events:none}
+.bar nav{display:flex;gap:24px}.bar nav a{color:#8a8a8a}.bar nav a:hover,.bar nav a.on{color:var(--ink)}
+#strip{position:absolute;inset:var(--bar) 0 0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--ink) transparent}
+#track{position:relative;display:flex;height:100%;width:max-content;background:url(topo.svg) 0 0/auto 1080px repeat-x}
+#wave{position:absolute;left:0;top:0;z-index:1;pointer-events:none;overflow:visible}
+
+.hero{--h:min(100dvh - 108px,(100vw - 330px)*.81);position:relative;display:flex;padding:8px 48px 0 var(--pad);flex:none}
+.art{position:relative;height:calc(var(--h));aspect-ratio:1206/976;flex:none}
+.art svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.art .top{z-index:2}
+.tg{font:600 11.5px "Work Sans",Pretendard,sans-serif;font-variant-numeric:tabular-nums}
+.sub{font:700 40px "Work Sans",Pretendard,sans-serif;letter-spacing:-.02em}
+.side{position:relative;z-index:2;width:262px;margin-left:24px;height:var(--h);display:flex;flex-direction:column;justify-content:space-between}
+.io{margin-left:calc(var(--h)*-.2);width:250px}
+.io dt{font-weight:700;display:flex;align-items:center;gap:10px}.io dd{text-wrap:balance;margin:0 0 12px 22px;line-height:1.4}
+.io dt::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.io dt+dd+dt::before{background:var(--lime);box-shadow:inset 0 0 0 1px var(--ink)}
+.side p+p{margin-top:12px}
+
+.art-col{position:relative;flex:none;height:100%;padding:0 20px 24px;border-left:1px dashed var(--ink);display:flex;flex-direction:column}
+.art-col h2{font-size:clamp(48px,8.4vh,76px);line-height:1;letter-spacing:-.045em;font-weight:700;padding-top:14px;white-space:nowrap}
+.hang{position:absolute;left:20px;right:20px;top:var(--wy);display:flex;gap:16px}
+.pen{flex:none;transform-origin:50% 0;display:flex;flex-direction:column;align-items:center;will-change:transform}
+.pen i{width:1px;background:var(--ink);height:var(--l)}
+.ball{width:var(--d);height:var(--d);border-radius:50%;background:var(--lime);display:grid;place-items:center;font-weight:700;font-size:calc(var(--d)*.36);letter-spacing:-.04em;line-height:1}
+.pen button{all:unset;cursor:zoom-in;width:calc(var(--d)*.92);display:block}.pen button:focus-visible{outline:3px solid var(--mg)}
+.pen img{display:block;width:100%;aspect-ratio:420/594;object-fit:cover;border:1px solid var(--ink)}
+.art-col p{position:relative;margin-top:auto;width:258px;line-height:1.5}
+mark{background:var(--lime);color:inherit;padding:0 .1em}
+
+.join{position:relative;z-index:2;flex:none;height:100%;width:min(860px,100vw);background:var(--lime);padding:28px 32px 28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;overflow-y:auto}
+.join h2{font-size:clamp(36px,4.2vw,52px);line-height:1.08;letter-spacing:-.04em;font-weight:700}
+.join .l{display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.join ol{list-style:none;margin:22px 0 0;padding:0}
+.join li{display:grid;grid-template-columns:92px minmax(0,1fr);padding:9px 0;border-top:1px solid var(--ink)}
+.join li b{font-variant-numeric:tabular-nums}
+.go{display:inline-flex;align-items:center;min-height:56px;padding:0 24px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:22px;letter-spacing:-.02em}
+.go:hover{background:var(--mg)}
+.note{font-size:15px;margin-top:14px}
+.join button{all:unset;cursor:zoom-in;align-self:start}.join button:focus-visible{outline:3px solid var(--mg)}
+.join button img{display:block;height:min(100dvh - 130px,560px);border:1px solid var(--ink)}
+#intro{position:absolute;inset:var(--bar) 0 0;overflow-y:auto;background:#fff;outline:0}
+#intro[hidden],#strip[hidden]{display:none}
+.lead{background:var(--lime);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;padding:36px var(--pad) 40px;align-items:start}
+.lead h2{font-size:clamp(30px,3.7vw,58px);line-height:1.2;letter-spacing:-.045em;font-weight:700;text-wrap:pretty}
+.lead p{font-size:20px;line-height:1.6;margin-top:24px;max-width:33em}
+figure{margin:0}figcaption{font-size:14px;margin-top:10px}
+.tilt{position:relative;aspect-ratio:525/479;overflow:hidden;border:1px solid var(--ink);touch-action:pan-y;cursor:ew-resize;user-select:none}
+.tilt img{position:absolute;inset:0;width:100%;height:100%;transform:scale(1.32);pointer-events:none}
+.tilt b{position:absolute;left:0;top:0;background:var(--ink);color:#fff;padding:4px 12px;font-variant-numeric:tabular-nums;font-size:18px}
+.rows{padding:8px var(--pad) 72px}
+.rows section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:24px;padding:24px 0;border-top:1px dashed var(--ink)}
+.rows section:first-child{border:0}.rows section[hidden]{display:none}
+.rows h3{font-size:28px;line-height:1.2;letter-spacing:-.035em}
+.rows p,.rows dl{font-size:19px;line-height:1.65;max-width:36em;margin:0}
+.rows dl{display:grid;grid-template-columns:120px minmax(0,1fr);row-gap:4px}.rows dt{font-weight:700;font-variant-numeric:tabular-nums}.rows dd{margin:0}
+.rows .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;max-width:none}
+.chips a{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:var(--lime);text-decoration:none;font-weight:700;font-size:24px;letter-spacing:-.04em}.chips a:hover{background:var(--ink);color:var(--lime)}
+dialog{border:0;padding:0;background:none;max-width:none;max-height:none;margin:auto}
+dialog::backdrop{background:rgba(17,17,17,.9)}
+dialog img{display:block;max-width:94vw;max-height:calc(100dvh - 110px)}
+dialog div{display:flex;justify-content:space-between;align-items:center;gap:16px;color:#fff;min-height:56px}
+dialog button{font:inherit;font-weight:700;color:#111;background:var(--lime);border:0;min-height:44px;padding:0 18px;cursor:pointer}
+
+@media(max-width:780px){
+ :root{--bar:56px;--pad:16px}
+ body{overflow:auto;height:auto}html{height:auto;scroll-padding-top:56px}
+ .bar{font-size:22px}.bar nav{gap:16px}
+ #strip{position:static;padding-top:var(--bar);overflow:clip}
+ #track{display:block;width:auto;height:auto;background-repeat:repeat}
+ .hero{display:block;padding:8px var(--pad) 32px}
+ .art{width:100%;height:auto}
+ .side{width:auto;height:auto;margin:24px 0 0;display:block}.io{margin:0 0 16px;width:auto}
+ .art-col{width:auto!important;height:auto;border-left:0;border-top:1px dashed var(--ink);padding:14px var(--pad) 24px;min-height:210px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px}
+ .art-col h2{font-size:44px;padding:0}.art-col p{grid-column:1;width:auto;margin:0;align-self:end}
+ .hang{position:relative;inset:auto;margin-top:-14px;grid-column:2;grid-row:1/3;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:240px}
+ .pen{--d:104px!important}
+ #intro{position:static;padding-top:var(--bar);overflow:visible}
+ .lead{display:block;padding:24px var(--pad) 28px}.lead p{font-size:17px;margin-top:18px}.lead figure{margin-top:28px}
+ .rows section{grid-template-columns:minmax(0,1fr);gap:10px;padding:22px 0}.rows h3{font-size:24px}.rows p,.rows dl{font-size:17px}.rows dl{grid-template-columns:104px minmax(0,1fr)}
+ .chips a{width:64px;height:64px;font-size:20px}
+ .join{width:auto;height:auto;display:block;padding:28px var(--pad) 40px}
+ .join button{margin-top:28px;display:block}.join button img{width:100%;height:auto}
+}
+@media(max-width:780px){.duo .hang{grid-row:1}.duo p{grid-column:1/3}.busy{grid-template-columns:minmax(0,1fr)!important}.busy .hang{grid-column:1;grid-row:auto;max-width:none;justify-content:flex-start;margin-top:0}.busy p{grid-column:1}}
+</style></head><body>
+<header class="bar"><a class="home off" href="#about">균형감각</a><nav aria-label="바로가기"><a href="#project">소개</a><a href="#words">낱말</a><a href="#join">참여</a></nav></header>
+<main id="strip" tabindex="0" aria-label="균형감각"><div id="track">
+<svg id="wave" aria-hidden="true"><path fill="#F0149A"/></svg>
+<section class="hero" id="about">
+ <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">균형감각 Balance Sense</h1>
+ <div class="art" id="art">
+  <svg viewBox="30 24 1206 976" aria-hidden="true"><g fill="#D2F500"><circle cx="325" cy="131" r="95"/><circle cx="515" cy="131" r="95"/><circle cx="705" cy="131" r="95"/><circle cx="325" cy="321" r="95"/><circle cx="515" cy="321" r="95"/><circle cx="705" cy="321" r="95"/><circle cx="895" cy="321" r="95"/><circle cx="325" cy="511" r="95"/><circle cx="515" cy="511" r="95"/><circle cx="705" cy="511" r="95"/><circle cx="325" cy="701" r="95"/><circle cx="515" cy="701" r="95"/></g></svg>
+  <svg class="top" viewBox="30 24 1206 976" role="img" aria-label="균형감각 Balance Sense 제목과 귀 속 세 반고리관"><g transform="translate(190 -190)"><image href="canal.jpg" x="515" y="701" width="525" height="479"/><rect x="515" y="701" width="525" height="479" fill="none" stroke="#111" stroke-width=".8"/><rect x="511" y="697" width="8" height="8" fill="#fff" stroke="#111" stroke-width=".8"/><rect x="511" y="1176" width="8" height="8" fill="#fff" stroke="#111" stroke-width=".8"/><rect x="1036" y="697" width="8" height="8" fill="#fff" stroke="#111" stroke-width=".8"/><rect x="1036" y="1176" width="8" height="8" fill="#fff" stroke="#111" stroke-width=".8"/><path d="M761.0 842.1l5.2 5.2m0 -5.2l-5.2 5.2" stroke="#fff" stroke-width="1.4" fill="none"/><path d="M766.1 793.3l5.2 5.2m0 -5.2l-5.2 5.2" stroke="#fff" stroke-width="1.4" fill="none"/><path d="M773.5 764.0l5.2 5.2m0 -5.2l-5.2 5.2" stroke="#111" stroke-width="1.4" fill="none"/><path d="M830.1 760.8l5.2 5.2m0 -5.2l-5.2 5.2" stroke="#fff" stroke-width="1.4" fill="none"/><path d="M870.2 758.9l6.8 6.8m0 -6.8l-6.8 6.8" stroke="#111" stroke-width="1.4" fill="none"/><path d="M903.9 800.1l5.2 5.2m0 -5.2l-5.2 5.2" stroke="#111" stroke-width="1.4" fill="none"/><path d="M906.0 847.4l8.8 8.8m0 -8.8l-8.8 8.8" stroke="#fff" stroke-width="1.4" fill="none"/><path d="M899.5 881.1l5.2 5.2m0 -5.2l-5.2 5.2" stroke="#111" stroke-width="1.4" fill="none"/><path d="M741.3 858.6l8.8 8.8m0 -8.8l-8.8 8.8" stroke="#fff" stroke-width="1.4" fill="none"/><path d="M719.2 835.6l5.2 5.2m0 -5.2l-5.2 5.2" stroke="#fff" stroke-width="1.4" fill="none"/><path d="M684.0 849.5l8.8 8.8m0 -8.8l-8.8 8.8" stroke="#fff" stroke-width="1.4" fill="none"/><path d="M650.7 859.9l8.8 8.8m0 -8.8l-8.8 8.8" stroke="#111" stroke-width="1.4" fill="none"/><path d="M637.8 926.2l8.8 8.8m0 -8.8l-8.8 8.8" stroke="#fff" stroke-width="1.4" fill="none"/><path d="M625.0 960.8l8.8 8.8m0 -8.8l-8.8 8.8" stroke="#fff" stroke-width="1.4" fill="none"/><path d="M653.4 995.6l5.2 5.2m0 -5.2l-5.2 5.2" stroke="#fff" stroke-width="1.4" fill="none"/><path d="M675.1 1000.0l8.8 8.8m0 -8.8l-8.8 8.8" stroke="#111" stroke-width="1.4" fill="none"/><path d="M739.6 955.3l6.8 6.8m0 -6.8l-6.8 6.8" stroke="#111" stroke-width="1.4" fill="none"/><path d="M698.5 983.6l5.2 5.2m0 -5.2l-5.2 5.2" stroke="#fff" stroke-width="1.4" fill="none"/><path d="M677.5 985.8l5.2 5.2m0 -5.2l-5.2 5.2" stroke="#111" stroke-width="1.4" fill="none"/><path d="M687.4 1005.2l5.2 5.2m0 -5.2l-5.2 5.2" stroke="#111" stroke-width="1.4" fill="none"/><path d="M760.3 1010.2l5.2 5.2m0 -5.2l-5.2 5.2" stroke="#111" stroke-width="1.4" fill="none"/><path d="M804.8 1005.1l8.8 8.8m0 -8.8l-8.8 8.8" stroke="#111" stroke-width="1.4" fill="none"/><path d="M845.8 1001.3l6.8 6.8m0 -6.8l-6.8 6.8" stroke="#fff" stroke-width="1.4" fill="none"/><path d="M743.3 743.9V730.9H756.3M743.3 950.2V963.2H756.3M940.7 743.9V730.9H927.7M940.7 950.2V963.2H927.7" fill="none" stroke="#111" stroke-width="1.3"/><path d="M609.1 831.8V818.8H622.1M609.1 1015.5999999999999V1028.6H622.1M796.8 831.8V818.8H783.8M796.8 1015.5999999999999V1028.6H783.8" fill="none" stroke="#111" stroke-width="1.3"/><path d="M660.8 948.9V935.9H673.8M660.8 1031.8V1044.8H673.8M865.4 948.9V935.9H852.4M865.4 1031.8V1044.8H852.4" fill="none" stroke="#111" stroke-width="1.3"/><path d="M865.2 920.1L738.7 999.6L831.0 977.9Z" fill="none" stroke="#fff" stroke-width="1"/><g transform="translate(865.2 920.1) scale(1)" fill="none" stroke-width="1.3"><rect x="-17" y="-17" width="34" height="34" stroke="#fff" stroke-dasharray="4 3"/><rect x="-9" y="-9" width="18" height="18" stroke="#fff"/><path d="M-4.5 0H4.5M0 -4.5V4.5" stroke="#111" stroke-width="1.8"/></g><g transform="translate(738.7 999.6) scale(1)" fill="none" stroke-width="1.3"><rect x="-17" y="-17" width="34" height="34" stroke="#fff" stroke-dasharray="4 3"/><rect x="-9" y="-9" width="18" height="18" stroke="#fff"/><path d="M-4.5 0H4.5M0 -4.5V4.5" stroke="#111" stroke-width="1.8"/></g><g transform="translate(831.0 977.9) scale(1)" fill="none" stroke-width="1.3"><rect x="-17" y="-17" width="34" height="34" stroke="#fff" stroke-dasharray="4 3"/><rect x="-9" y="-9" width="18" height="18" stroke="#fff"/><path d="M-4.5 0H4.5M0 -4.5V4.5" stroke="#111" stroke-width="1.8"/></g><rect x="914.7" y="713.9" width="26" height="17" fill="#111"/><text x="920.7" y="726.3" class="tg" style="fill:#fff">01</text><rect x="609.1" y="801.8" width="26" height="17" fill="#111"/><text x="615.1" y="814.2" class="tg" style="fill:#fff">02</text><rect x="660.8" y="1044.8" width="26" height="17" fill="#111"/><text x="666.8" y="1057.2" class="tg" style="fill:#fff">03</text><path d="M535 1136H745" stroke="#fff" stroke-width="1" stroke-dasharray="4 4" fill="none"/><text x="753" y="1140" class="tg" style="fill:#fff;font-size:13px">0.0°</text><rect x="774.5" y="698" width="6" height="6" fill="#fff" stroke="#111" stroke-width=".8"/><rect x="1037" y="937.5" width="6" height="6" fill="#fff" stroke="#111" stroke-width=".8"/><rect x="774.5" y="1177" width="6" height="6" fill="#fff" stroke="#111" stroke-width=".8"/><rect x="512" y="937.5" width="6" height="6" fill="#fff" stroke="#111" stroke-width=".8"/></g><g fill="#111"><path transform="translate(32 201) scale(0.0996 -0.0996)" d="M1411 1349H254V1550H1411ZM1719 676H55V879H1719ZM855 277H605V749H855ZM1466 782 1215 807Q1239 923 1251 1024Q1263 1125 1265 1202Q1268 1280 1268 1395V1550H1522V1395Q1522 1223 1513 1087Q1504 952 1466 782ZM1571 -153H232V53H1571ZM487 15H232V440H487ZM1302 277H1054V749H1302Z"/><path transform="rotate(-45 325 131) translate(263.8 187.8) scale(0.1720 -0.1720)" d="M86 0V660H375Q495 660 552 613Q609 566 609 480Q609 427 577 386Q545 345 483 334V333Q552 323 589 281Q626 239 626 181Q626 96 564 48Q503 0 385 0ZM220 104H373Q429 104 456 127Q483 150 483 191Q483 233 456 255Q429 277 373 277H220ZM220 383H357Q466 383 466 468Q466 553 357 553H220Z"/><path transform="rotate(-30 515 131) translate(462.9 174.0) scale(0.1720 -0.1720)" d="M357 319Q357 362 332 386Q308 410 268 410Q231 410 203 391Q175 372 162 328L45 364Q62 430 120 470Q177 510 274 510Q340 510 389 490Q438 469 466 428Q493 387 493 325V122Q493 84 529 84Q546 84 561 89L553 4Q527 -9 488 -9Q453 -9 425 3Q397 15 381 40Q365 64 365 101V105L389 109Q383 71 356 44Q329 18 290 4Q252 -10 211 -10Q160 -10 123 6Q86 21 66 51Q46 81 46 125Q46 181 82 216Q118 252 185 265L373 303L372 218L252 194Q218 187 200 176Q183 164 183 138Q183 113 202 100Q220 87 246 87Q267 87 287 92Q307 97 323 108Q339 119 348 138Q357 157 357 184Z"/><path transform="rotate(-15 705 131) translate(671.9 191.9) scale(0.1720 -0.1720)" d="M207 719V154Q207 119 219 105Q231 91 259 91Q276 91 287 93Q298 96 315 101L303 11Q286 1 261 -4Q235 -10 210 -10Q137 -10 103 26Q70 61 70 139V719Z"/><path transform="translate(32 391) scale(0.0996 -0.0996)" d="M1431 1032H1090V1237H1431ZM1424 669H1086V873H1424ZM1069 1266H58V1468H1069ZM1005 865Q1005 764 950 687Q895 610 796 567Q698 524 574 524Q450 524 353 567Q255 610 202 687Q148 764 148 865Q148 965 202 1042Q255 1119 353 1162Q450 1205 574 1205Q698 1205 796 1162Q895 1119 950 1041Q1005 964 1005 865ZM385 865Q385 816 408 783Q432 749 474 732Q516 714 574 714Q632 714 676 732Q719 749 744 783Q768 816 768 865Q768 913 744 946Q719 980 676 998Q632 1016 574 1016Q517 1016 475 998Q432 980 408 946Q385 913 385 865ZM704 1329H449V1652H704ZM1588 476H1334V1638H1588ZM1598 135Q1598 36 1522 -36Q1446 -108 1304 -146Q1162 -184 970 -184Q777 -184 636 -146Q495 -108 418 -36Q342 36 342 135Q342 234 418 307Q495 379 636 417Q777 455 970 455Q1163 455 1304 417Q1446 379 1522 307Q1598 234 1598 135ZM610 135Q610 94 652 66Q693 37 773 23Q853 8 970 8Q1085 8 1164 23Q1242 37 1283 66Q1324 94 1324 135Q1324 178 1284 206Q1243 234 1165 248Q1087 261 970 261Q852 261 772 248Q692 234 651 206Q610 178 610 135Z"/><path transform="rotate(0 325 321) translate(272.9 364.0) scale(0.1720 -0.1720)" d="M357 319Q357 362 332 386Q308 410 268 410Q231 410 203 391Q175 372 162 328L45 364Q62 430 120 470Q177 510 274 510Q340 510 389 490Q438 469 466 428Q493 387 493 325V122Q493 84 529 84Q546 84 561 89L553 4Q527 -9 488 -9Q453 -9 425 3Q397 15 381 40Q365 64 365 101V105L389 109Q383 71 356 44Q329 18 290 4Q252 -10 211 -10Q160 -10 123 6Q86 21 66 51Q46 81 46 125Q46 181 82 216Q118 252 185 265L373 303L372 218L252 194Q218 187 200 176Q183 164 183 138Q183 113 202 100Q220 87 246 87Q267 87 287 92Q307 97 323 108Q339 119 348 138Q357 157 357 184Z"/><path transform="rotate(0 515 321) translate(461.4 364.0) scale(0.1720 -0.1720)" d="M72 0V500H195L203 350L186 366Q198 415 224 447Q250 478 288 494Q325 510 370 510Q422 510 463 490Q503 470 527 429Q550 389 550 328V0H413V289Q413 353 388 377Q363 402 323 402Q295 402 269 389Q242 375 226 345Q209 315 209 265V0Z"/><path transform="rotate(0 705 321) translate(655.7 364.0) scale(0.1720 -0.1720)" d="M299 510Q366 510 413 490Q459 471 488 437Q516 404 528 363L400 317Q390 362 366 385Q342 408 301 408Q263 408 236 390Q209 373 195 337Q181 302 181 249Q181 196 196 161Q210 126 237 109Q265 92 302 92Q332 92 353 103Q374 113 387 133Q401 153 406 181L530 141Q519 96 489 62Q459 28 412 9Q365 -10 303 -10Q226 -10 167 21Q108 52 76 110Q44 168 44 250Q44 332 76 390Q108 448 166 479Q224 510 299 510Z"/><path transform="rotate(0 895 321) translate(845.2 364.0) scale(0.1720 -0.1720)" d="M304 -10Q225 -10 166 21Q108 52 76 110Q44 168 44 250Q44 332 76 390Q108 448 166 479Q223 510 297 510Q373 510 426 480Q479 449 507 396Q535 344 535 277Q535 257 534 239Q533 221 531 207H132V302H471L405 278Q405 341 376 375Q348 409 296 409Q258 409 230 391Q203 373 189 338Q175 302 175 248Q175 195 190 160Q206 126 234 109Q263 92 303 92Q347 92 374 109Q401 126 416 156L525 114Q509 75 476 47Q444 19 400 4Q355 -10 304 -10Z"/><path transform="translate(32 581) scale(0.0996 -0.0996)" d="M1498 620H1243V1638H1498ZM1744 1028H1426V1238H1744ZM135 577 34 781Q256 836 409 929Q562 1023 639 1144Q716 1266 716 1406V1529H988Q988 1290 890 1102Q791 913 600 782Q409 650 135 577ZM870 1327H124V1529H870ZM1498 -163H308V550H1498ZM561 38H1246V344H561Z"/><path transform="rotate(0 325 511) translate(271.1 565.0) scale(0.1720 -0.1720)" d="M327 670Q417 670 485 639Q553 608 601 547L524 458Q483 510 434 534Q386 559 322 559Q280 559 252 548Q225 537 213 519Q200 501 200 479Q200 452 221 434Q242 415 293 403L416 375Q514 353 556 310Q599 266 599 197Q599 132 565 85Q531 39 470 14Q409 -10 330 -10Q261 -10 203 6Q146 23 101 52Q56 81 26 119L104 212Q127 180 161 155Q195 130 238 116Q282 101 330 101Q371 101 399 111Q428 120 442 138Q457 155 457 180Q457 206 440 224Q422 243 375 253L241 283Q183 297 141 319Q100 342 78 378Q57 413 57 462Q57 521 89 568Q121 615 182 642Q242 670 327 670Z"/><path transform="rotate(0 515 511) translate(465.2 565.0) scale(0.1720 -0.1720)" d="M304 -10Q225 -10 166 21Q108 52 76 110Q44 168 44 250Q44 332 76 390Q108 448 166 479Q223 510 297 510Q373 510 426 480Q479 449 507 396Q535 344 535 277Q535 257 534 239Q533 221 531 207H132V302H471L405 278Q405 341 376 375Q348 409 296 409Q258 409 230 391Q203 373 189 338Q175 302 175 248Q175 195 190 160Q206 126 234 109Q263 92 303 92Q347 92 374 109Q401 126 416 156L525 114Q509 75 476 47Q444 19 400 4Q355 -10 304 -10Z"/><path transform="rotate(0 705 511) translate(651.4 565.0) scale(0.1720 -0.1720)" d="M72 0V500H195L203 350L186 366Q198 415 224 447Q250 478 288 494Q325 510 370 510Q422 510 463 490Q503 470 527 429Q550 389 550 328V0H413V289Q413 353 388 377Q363 402 323 402Q295 402 269 389Q242 375 226 345Q209 315 209 265V0Z"/><path transform="translate(32 771) scale(0.0996 -0.0996)" d="M1498 579H1243V1638H1498ZM1744 998H1426V1210H1744ZM134 582 29 776Q253 833 407 928Q560 1022 638 1144Q716 1266 716 1406V1534H985Q985 1294 886 1104Q788 914 598 783Q408 651 134 582ZM870 1331H124V1534H870ZM1498 -184H1243V302H273V505H1498Z"/><path transform="rotate(0 325 701) translate(279.8 744.0) scale(0.1720 -0.1720)" d="M272 -10Q196 -10 134 17Q71 44 32 93L111 173Q135 137 175 114Q215 91 270 91Q309 91 332 102Q356 114 356 139Q356 155 345 166Q334 178 301 185L213 203Q126 221 90 258Q53 294 53 352Q53 393 78 429Q102 465 151 488Q200 510 273 510Q348 510 404 486Q459 463 491 417L409 337Q387 372 352 390Q316 409 277 409Q249 409 229 403Q209 397 199 386Q189 376 189 360Q189 344 203 332Q217 321 254 313L356 292Q430 277 462 242Q494 206 494 156Q494 108 468 70Q443 33 394 12Q344 -10 272 -10Z"/><path transform="rotate(0 515 701) translate(465.2 744.0) scale(0.1720 -0.1720)" d="M304 -10Q225 -10 166 21Q108 52 76 110Q44 168 44 250Q44 332 76 390Q108 448 166 479Q223 510 297 510Q373 510 426 480Q479 449 507 396Q535 344 535 277Q535 257 534 239Q533 221 531 207H132V302H471L405 278Q405 341 376 375Q348 409 296 409Q258 409 230 391Q203 373 189 338Q175 302 175 248Q175 195 190 160Q206 126 234 109Q263 92 303 92Q347 92 374 109Q401 126 416 156L525 114Q509 75 476 47Q444 19 400 4Q355 -10 304 -10Z"/></g>
+  <text x="38" y="926" class="sub">:흔들리며 중심 잡기</text><text x="50" y="974" class="sub">Finding Our Footing</text></svg>
+ </div>
+ <div class="side">
+  <dl class="io"><dt>INPUT:</dt><dd>헌법 조문에서 무작위로 받은 낱말 두 개</dd><dt>OUTPUT:</dt><dd>두 낱말을 엮어 만든 A2 포스터 한 장</dd></dl>
+  <div><p>귀 속 세 반고리관은 서로 다른 방향의 회전을 느끼고, 셋이 함께 몸의 균형을 잡습니다.</p><p>〈균형감각〉은 균형이라는 말을 각자의 눈으로 돌아보고 포스터로 기록하는 비공식 디자인 프로젝트입니다. 특정 인물이나 정당을 겨냥하지 않습니다.</p></div>
+ </div>
+</section>
+<!-- 조문은 아래 스크립트의 ARTICLES 에서 그려집니다 -->
+<section class="join" id="join">
+ <div class="l"><div>
+  <h2 id="jt">참여 신청<br>12.26.(토)까지</h2>
+  <ol><li><b>누가</b><span>포스터 실물 제작 경험이 있는 누구든. 인원 제한은 없습니다.</span></li>
+  <li><b>무엇을</b><span>낱말 두 개를 엮은 A2 포스터 한 장. 기법과 색은 자유이고, AI는 책임감 있게 쓸 수 있습니다.</span></li>
+  <li><b>12.27.(일)</b><span>각자의 공간에서 하루 동안 작업</span></li>
+  <li><b>12.29.(화)</b><span>오전, 인스타그램 공개</span></li></ol></div>
+  <div><a class="go" href="https://www.instagram.com/kohihitotsu/" target="_blank" rel="noopener">@kohihitotsu</a><p class="note" id="jn">인스타그램 DM으로 신청해 주세요.</p></div></div>
+ <button type="button" id="rp" aria-label="모집 포스터 크게 보기"><img src="recruit.jpg" alt="균형감각 모집 포스터"></button>
+</section>
+</div></main>
+<article id="intro" hidden tabindex="-1">
+ <div class="lead"><div>
+  <h2>헌법 조문에서 무작위로 받은 낱말 두 개를 엮어 A2 포스터 한 장을 만드는 비공식 프로젝트입니다.</h2>
+  <p>일상의실천 〈시대정신〉과 동성로 그래픽 〈야간비행〉에서 영감을 받았습니다. 시국선언으로 다양한 생각을 주고받는 지금, 디자이너로서 시각 언어로 이야기를 풀어가 보려고 합니다.</p>
+  <p>예를 들어 “조화”와 “균형”을 받으면, 두 낱말 사이에서 떠오른 생각을 포스터로 풀어냅니다. 같은 헌법에서 나온 낱말이 저마다 어떤 장면이 되는지 함께 이야기를 나누고 싶습니다.</p></div>
+  <figure><div class="tilt" id="tilt"><img src="canal.jpg" alt="귀 속 세 반고리관"><b id="deg">0.0°</b></div><figcaption>세 반고리관, 균형을 느끼는 기관. 그림을 좌우로 밀면 기울었다가 다시 수평을 찾습니다.</figcaption></figure>
+ </div>
+ <div class="rows">
+  <section><h3>이름</h3><p>귀 속 세 반고리관은 서로 다른 방향의 회전을 느끼고, 셋이 함께 몸의 균형을 잡습니다. 〈균형감각〉은 균형이라는 말을 각자의 눈으로 돌아보자는 뜻입니다. 특정 인물이나 정당을 겨냥하지 않습니다.</p></section>
+  <section><h3>낱말</h3><div><p>대한민국헌법의 조문 열세 개에서 낱말 열다섯 개를 골랐습니다. 참여자는 이 가운데 두 개를 무작위로 받습니다.</p><p class="chips" id="chips"></p></div></section>
+  <section><h3>참여</h3><p>포스터 실물 제작 경험이 있는 누구든 참여할 수 있고, 인원 제한은 없습니다. 기법과 색은 자유입니다. AI를 써도 괜찮지만, 결과물에 책임감을 가지고 작업해 주세요.</p></section>
+  <section><h3>일정</h3><dl><dt>12.26.(토)</dt><dd>참여 신청 마감</dd><dt>12.27.(일)</dt><dd>각자의 공간에서 하루 동안 작업</dd><dt>12.29.(화)</dt><dd>오전, 인스타그램 공개</dd></dl></section>
+  <section id="people" hidden><h3>참여 작가</h3><p></p></section>
+  <section><h3>문의와 신청</h3><p><a class="go" href="https://www.instagram.com/kohihitotsu/" target="_blank" rel="noopener">@kohihitotsu</a></p></section>
+ </div>
+</article>
+<dialog id="dlg"><img alt=""><div><span></span><button type="button">닫기</button></div></dialog>
+<script>
+{
+/* 포스터가 들어오면 여기에 한 줄씩 추가합니다. 두 낱말이 있는 조문에 저절로 걸립니다.
+   {img:'posters/이름.jpg', name:'만든 사람', words:['조화','생활'], text:'작품 설명'} */
+const POSTERS=[];
+
+/* 대한민국헌법 원문 */
+const ARTICLES=[
+ [1,['국민'],'대한민국의 주권은 국민에게 있고, 모든 권력은 국민으로부터 나온다.'],
+ [4,['평화'],'대한민국은 통일을 지향하며, 자유민주적 기본질서에 입각한 평화적 통일 정책을 수립하고 이를 추진한다.'],
+ [7,['책임'],'공무원은 국민전체에 대한 봉사자이며, 국민에 대하여 책임을 진다.'],
+ [9,['문화'],'국가는 전통문화의 계승ㆍ발전과 민족문화의 창달에 노력하여야 한다.'],
+ [10,['행복'],'모든 국민은 인간으로서의 존엄과 가치를 가지며, 행복을 추구할 권리를 가진다.'],
+ [19,['양심','자유'],'모든 국민은 양심의 자유를 가진다.'],
+ [22,['예술'],'모든 국민은 학문과 예술의 자유를 가진다.'],
+ [27,['권리'],'모든 국민은 헌법과 법률이 정한 법관에 의하여 법률에 의한 재판을 받을 권리를 가진다.'],
+ [34,['생활'],'모든 국민은 인간다운 생활을 할 권리를 가진다.'],
+ [40,['국회'],'입법권은 국회에 속한다.'],
+ [66,['정부'],'행정권은 대통령을 수반으로 하는 정부에 속한다.'],
+ [101,['법원'],'사법권은 법관으로 구성된 법원에 속한다.'],
+ [119,['균형','조화'],'국가는 균형있는 국민경제의 성장 및 안정과 적정한 소득의 분배를 유지하고, 시장의 지배와 경제력의 남용을 방지하며, 경제주체간의 조화를 통한 경제의 민주화를 위하여 경제에 관한 규제와 조정을 할 수 있다.']];
+const DROP=[.62,.2,.88,.4,.72,.15,.5,.95,.3,.7,.12,.55,.8,.25,.6];
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const strip=$('#strip'),track=$('#track'),wave=$('#wave'),join=$('#join'),art=$('#art');
+const narrow=matchMedia('(max-width:780px)'),still=matchMedia('(prefers-reduced-motion:reduce)');
+const make=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+
+const dlg=$('#dlg');
+const show=(src,cap)=>{const i=dlg.querySelector('img');i.src=src;i.alt=cap;dlg.querySelector('span').textContent=cap;dlg.showModal()};
+dlg.querySelector('button').onclick=()=>dlg.close();
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+$('#rp').onclick=()=>show('recruit.jpg','균형감각 모집 포스터');
+
+let k=0;
+ARTICLES.forEach(([no,words,text],n)=>{
+  const col=make('section','art-col'+(words.length>1?' duo':'')); if(!n)col.id='words';col.dataset.no=no;
+  col.append(make('h2','',`제${no}조`));
+  const hang=make('div','hang');
+  words.forEach(w=>{const p=make('div','pen');p.dataset.r=DROP[k++%DROP.length];p.append(make('i'),make('span','ball',w));hang.append(p)});
+  POSTERS.filter(p=>p.words.some(w=>words.includes(w))).forEach(p=>{
+    const e=make('div','pen');e.dataset.r=DROP[k++%DROP.length]*.5;
+    const b=make('button');b.type='button';const im=make('img');im.src=p.img;im.loading='lazy';im.alt=`${p.name}, ${p.words.join(' ')}`;
+    b.append(im);b.onclick=()=>show(p.img,[p.name,p.words.join(', '),p.text].filter(Boolean).join(' / '));
+    e.append(make('i'),b);hang.append(e)});
+  const q=make('p');
+  text.split(new RegExp(`(${words.join('|')})`)).forEach(s=>q.append(words.includes(s)?make('mark','',s):s));
+  if(hang.children.length>words.length)col.classList.add('busy');col.append(hang,q);track.insertBefore(col,join);
+});
+if(POSTERS.length){$('a[href="#words"]').textContent='포스터';
+  const names=[...new Set(POSTERS.map(p=>p.name))];$('#people p').textContent=names.join(', ');$('#people').hidden=false}
+ARTICLES.forEach(([no,words])=>words.forEach(w=>{const a=make('a','',w);a.href='#words';a.setAttribute('aria-label',`${w}, 제${no}조`);a.dataset.no=no;$('#chips').append(a)}));
+
+/* 날짜가 지나면 참여 안내가 바뀝니다 (한국 시간) */
+const now=Date.now(),kst=s=>Date.parse(s+'+09:00');
+if(now>=kst('2026-12-27T00:00:00')){$('#jt').textContent='참여 신청을 마감했습니다';$('#jn').textContent='포스터는 이 계정에서 공개합니다.'}
+
+/* 파형: 왼쪽에서 크게 흔들리고 오른쪽으로 갈수록 잦아드는 선. 추는 이 선에 매달립니다 */
+let pens=[];
+const layout=()=>{
+  if(strip.hidden)return;
+  const s=art.clientHeight/976,H=strip.clientHeight,base=art.offsetTop+(321-24)*s,free=H-base;
+  const d=narrow.matches?104:Math.max(96,Math.min(168,free*.31));
+  $$('.art-col').forEach(c=>{c.style.setProperty('--d',d+'px');c.style.width=Math.max(300,40+c.querySelectorAll('.pen').length*(d+16)-16)+'px'});
+  const W=narrow.matches?document.documentElement.clientWidth:join.offsetLeft+join.offsetWidth,A=(narrow.matches?64:74)*s,L=narrow.matches?W*.45:W/3.1,per=327*s*1.15,cs=$$('.art-col'),flat=narrow.matches?W:cs[cs.length-1].offsetLeft;
+  const y=x=>base+A*Math.exp(-x/L)*Math.max(0,1-x/flat)*Math.sin(x/per*2*Math.PI+.6);
+  let seed=11;const R=()=>(seed=seed*16807%2147483647)/2147483647;
+  let up='',lo=[],dots='',a=0,b=0;
+  for(let x=0;x<=W;x+=2){const e=Math.exp(-x/L);
+    a=a*.55+.45*e*24*s*R()**6*2;b=b*.55+.45*e*24*s*R()**6*2;
+    const t=1.1+e*6*s*(.5+R()*.5);
+    up+=`${x?'L':'M'}${x} ${(y(x)-t-a).toFixed(1)}`;lo.push(`L${x} ${(y(x)+t+b).toFixed(1)}`);
+    if(R()<e*.16){const q=1+R()*3.2*s,z=y(x)+(R()-.5)*(R()*120*s)*e*1.5;dots+=`M${x} ${z.toFixed(1)}h${q.toFixed(1)}v${q.toFixed(1)}h-${q.toFixed(1)}z`}}
+  wave.setAttribute('width',W);wave.setAttribute('height',10);
+  wave.firstElementChild.setAttribute('d',up+lo.reverse().join('')+'Z'+dots);
+  $$('.art-col').forEach(c=>{
+    const text=c.querySelector('p').offsetHeight;
+    const kids=c.querySelectorAll('.pen');
+    kids.forEach(p=>{const r=+p.dataset.r,x=c.offsetLeft+20+p.offsetLeft+d/2;
+      const item=p.querySelector('button')?d*1.32:d;
+      const top=narrow.matches?0:y(x)-base;
+      const room=free-text-24-24-item-top;
+      p.style.setProperty('--l',(narrow.matches?18+r*44:Math.max(16,room*(.12+.88*r)))+'px');
+      p.style.marginTop=top+'px'});
+    c.style.setProperty('--wy',base+'px')});
+  pens=$$('.pen').map((e,i)=>({e,a:pens[i]?.a||0,v:pens[i]?.v||0,w:0,l:e.offsetHeight}));
+};
+/* 추의 움직임: 넘기면 흔들리고, 멈추면 0도로 돌아옵니다 */
+let last=0,run=0,t0=0;
+const pos=()=>narrow.matches?scrollY:strip.scrollLeft;
+const step=t=>{const dt=Math.min(.032,(t-t0)/1000||.016);t0=t;let live=false;
+  for(const p of pens){const w2=2600/Math.max(120,p.l)*3.2;p.v+=(-w2*p.a-2.3*p.v)*dt;p.a+=p.v*dt;
+    if(Math.abs(p.a)<.0012&&Math.abs(p.v)<.01){p.a=p.v=0}else live=true;
+    p.e.style.transform=p.a?`rotate(${p.a.toFixed(4)}rad)`:''}
+  run=live?requestAnimationFrame(step):0};
+const kick=()=>{if(!run&&!still.matches){t0=performance.now();run=requestAnimationFrame(step)}};
+const moved=()=>{if(strip.hidden)return;const x=pos(),d=x-last;last=x;
+  if(!still.matches){for(const p of pens)p.v=Math.max(-1.6,Math.min(1.6,p.v+d*.006));kick()}
+  const mid=x+(narrow.matches?innerHeight:strip.clientWidth)*.5,at=e=>narrow.matches?e.getBoundingClientRect().top+scrollY:e.offsetLeft;
+  const end=narrow.matches?x+innerHeight>=document.documentElement.scrollHeight-4:x+strip.clientWidth>=strip.scrollWidth-4;
+  const cur=end||mid>=at(join)?'join':mid>=at($('#words'))?'words':'about';
+  $$('.bar nav a').forEach(a=>{const on=a.hash==='#'+cur;a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
+  $('.home').classList.toggle('off',cur==='about')};
+strip.addEventListener('scroll',moved,{passive:true});addEventListener('scroll',moved,{passive:true});
+strip.addEventListener('wheel',e=>{if(narrow.matches||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+  const j=e.target.closest('.join');if(j&&j.scrollHeight>j.clientHeight+2)return;
+  strip.scrollLeft+=e.deltaY*(e.deltaMode?16:1);e.preventDefault()},{passive:false});
+track.addEventListener('pointerover',e=>{const p=pens.find(p=>p.e.contains(e.target));if(p&&!still.matches&&!p.e.contains(e.relatedTarget)){p.v+=(e.movementX<0?1:-1)*.9;kick()}});
+addEventListener('keydown',e=>{if(narrow.matches||strip.hidden||dlg.open||e.altKey||e.metaKey||e.ctrlKey)return;const d={ArrowRight:1,ArrowLeft:-1}[e.key];
+  if(d){strip.scrollBy({left:d*300,behavior:still.matches?'auto':'smooth'});e.preventDefault()}});
+/* 소개 페이지와 본 화면 전환. 주소 끝의 #project, #words, #join 으로 바로 열 수 있습니다 */
+const intro=$('#intro');
+const open=(id,smooth,no)=>{const page=id==='project';
+  if(page){strip.hidden=true;intro.hidden=false;intro.scrollTop=0;scrollTo(0,0);intro.focus({preventScroll:true});
+    $$('.bar nav a').forEach(a=>{const on=a.hash==='#project';a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+    $('.home').classList.remove('off');if(!still.matches){ang=9;va=0;swing()}return}
+  if(strip.hidden){intro.hidden=true;strip.hidden=false;layout();smooth=false;last=pos()}
+  const el=no?$$('.art-col').find(c=>c.dataset.no==no):$('#'+id);
+  (el||$('#about')).scrollIntoView({behavior:smooth&&!still.matches?'smooth':'auto',inline:'start',block:narrow.matches?'start':'nearest'});moved()};
+const go=(id,no)=>{if(location.hash!=='#'+id)try{history.pushState(null,'','#'+id)}catch{}open(id,true,no)};
+$$('.bar a,#chips a').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.hash.slice(1),a.dataset.no)});
+const route=()=>{const h=location.hash.slice(1);open(['project','words','join'].includes(h)?h:'about')};
+addEventListener('popstate',route);
+
+/* 소개 그림: 기울었다가 수평으로 돌아옵니다 */
+let ang=0,va=0,held=false,sr=0,st=0,px=0;
+const tilt=$('#tilt'),pic=tilt.querySelector('img'),deg=$('#deg');
+const paint=()=>{pic.style.transform=`rotate(${-ang}deg) scale(1.32)`;deg.textContent=Math.abs(ang).toFixed(1)+'°'};
+const sway=n=>{const dt=Math.min(.032,(n-st)/1000||.016);st=n;if(!held){va+=(-16*ang-1.9*va)*dt;ang+=va*dt;if(Math.abs(ang)<.04&&Math.abs(va)<.1)ang=va=0}
+  paint();sr=held||ang||va?requestAnimationFrame(sway):0};
+function swing(){if(!sr){st=performance.now();sr=requestAnimationFrame(sway)}}
+tilt.onpointerdown=e=>{held=true;px=e.clientX;tilt.setPointerCapture(e.pointerId);swing()};
+tilt.onpointermove=e=>{if(held){ang=Math.max(-12,Math.min(12,ang-(e.clientX-px)*.06));px=e.clientX}};
+tilt.onpointerup=tilt.onpointercancel=()=>{held=false;va=0;if(still.matches){ang=0;paint()}};
+layout();new ResizeObserver(layout).observe(strip);document.fonts?.ready.then(layout);
+moved();if(!still.matches){pens.forEach((p,i)=>{p.a=i%2?.3:-.3});kick()}
+if(location.hash)route();
+}
+</script></body></html>
