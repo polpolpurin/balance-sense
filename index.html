@@ -17,7 +17,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:#fff;color:var(--ink);font:500 16px/1.55 "Work Sans",Pretendard,sans-serif;letter-spacing:-.01em;word-break:keep-all;overflow:hidden}
-a{color:inherit}h1,h2,h3,p{margin:0}
+a{color:inherit}h1,h2,h3,p{margin:0}p,dd,figcaption{text-wrap:pretty}
 :focus-visible{outline:3px solid var(--mg);outline-offset:3px}
 .bar{position:fixed;inset:0 0 auto;height:var(--bar);padding:var(--vp) var(--pad) 0;display:flex;align-items:center;justify-content:space-between;z-index:5;background:#fff;font-weight:700;font-size:28px;letter-spacing:-.03em}
 .bar a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
@@ -312,6 +312,16 @@ const DROP=[.62,.2,.88,.4,.72,.15,.5,.95,.3,.7,.12,.55,.8,.25,.6];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const strip=$('#strip'),track=$('#track'),wave=$('#wave'),join=$('#join'),art=$('#art');
 const narrow=matchMedia('(max-width:780px)'),still=matchMedia('(prefers-reduced-motion:reduce)');
+/* 마지막 줄에 한 단어만 남지 않도록 문단 끝의 몇 단어를 붙여 둡니다. 화면 크기와 상관없이 함께 줄이 바뀝니다 */
+const tie=(e,min=10)=>{if(!e)return;const w=document.createTreeWalker(e,4),ch=[],cut=new Map;
+  while(w.nextNode()){const t=w.currentNode;if(!t.parentNode.closest('small,a'))for(let i=0;i<t.length;i++)ch.push({t,i,c:t.data[i]})}
+  let end=ch.length;
+  for(let i=ch.length-1;i>=-1;i--){if(i>=0&&ch[i].c!=='\n')continue;const from=i+1;let sp=0;
+    if(end-from>min*1.6)for(let k=end-1;k>from;k--){if(ch[k].c!==' ')continue;if(sp&&end-k-1>=min)break;sp++;const o=ch[k];if(!cut.has(o.t))cut.set(o.t,o.t.data.split(''));cut.get(o.t)[o.i]='\u00a0'}
+    end=i}
+  cut.forEach((a,t)=>t.data=a.join(''));
+  /* 닫는 따옴표나 괄호와 조사가 갈라지지 않게 합니다 */
+  new Set(ch.map(o=>o.t)).forEach(t=>{const d=t.data.replace(/([’”〉)])(?=[가-힣])/g,'$1\u2060');if(d!==t.data)t.data=d})};
 const make=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 
 const dlg=$('#dlg');
@@ -428,6 +438,7 @@ if(names.length){
 const place=()=>{if(POSTERS.length)narrow.matches?$('#tail').append($('.io'),$('#crew')):(art.append($('.io')),$('.side').append($('#crew')))};place();narrow.addEventListener('change',place);
 ARTICLES.forEach(([no,words])=>words.forEach(w=>{const a=make('a','',w);a.href='#words';a.setAttribute('aria-label',`${w}, 제${no}조`);a.dataset.no=no;$('#chips').append(a)}));
 
+$$('.lead p,.lead h2,.rows p:not(.chips),.rows dd,.art-col p,figcaption').forEach(e=>tie(e));$$('#list span').forEach(e=>tie(e,6));
 /* 작품 페이지: 주소 끝의 #work/이름 으로 바로 열 수 있습니다 */
 const work=$('#work'),works=names.map(n=>POSTERS.find(p=>p.name===n)).filter(Boolean),home=document.title;
 const addr=p=>'#work/'+encodeURIComponent(p.name);
@@ -445,7 +456,7 @@ const fill=p=>{lastWork=p.name;
   const who=[];if(p.bio)who.push(make('p','',p.bio));
   const out=(text,href)=>{const q=make('p'),a=make('a','',text);a.href=href;if(!href.startsWith('mailto'))a.target='_blank',a.rel='noopener';q.append(a);who.push(q)};
   if(p.ig)out('@'+p.ig,'https://www.instagram.com/'+encodeURIComponent(p.ig)+'/');if(p.mail)out(p.mail,'mailto:'+p.mail);
-  $('#w-who').hidden=!who.length;$('#w-who div').replaceChildren(...who);
+  $('#w-who').hidden=!who.length;$('#w-who div').replaceChildren(...who);work.querySelectorAll('.info section p').forEach(e=>tie(e));tie(h,5);
   const i=works.indexOf(p),n=works.length;$('#w-prev').hidden=$('#w-next').hidden=n<2;$('#w-prev').style.display=$('#w-next').style.display=n<2?'none':'';
   link($('#w-prev'),works[(i+n-1)%n]);link($('#w-next'),works[(i+1)%n]);
   work.querySelectorAll('li a').forEach(a=>{const on=a.getAttribute('href')===addr(p);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
